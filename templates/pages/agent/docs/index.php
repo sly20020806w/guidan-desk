@@ -6,7 +6,7 @@ $breadcrumbs  = [['label' => 'Help']];
 ?>
 <div class="mb-4">
     <h2 class="fw-bold mb-1">Agent Help</h2>
-    <p class="text-muted mb-0">Guides for everything you can do as a staff member in OpenHelpDesk.</p>
+    <p class="text-muted mb-0">Guides for everything you can do as a staff member in 归单服务台.</p>
 </div>
 
 <div class="alert alert-info d-flex gap-2 align-items-start" role="note">

@@ -1,10 +1,14 @@
-# OpenHelpDesk
+# 归单服务台（Guidan Desk）
 
-**OpenHelpDesk** is a self-hosted IT helpdesk and ticketing system built for libraries and small IT teams who want a capable support platform without SaaS fees or vendor lock-in. It runs on a plain LAMP stack — pure PHP 8 with a lightweight custom router, PDO, MySQL, and Bootstrap 5 — so it installs anywhere from XAMPP on Windows to a standard Apache box, via either a six-step web installer or a one-command seed script. Every front-end library ships self-hosted with the app (zero CDN dependencies), and database migrations apply themselves automatically on upgrade. Despite the modest footprint, it covers the full ticket lifecycle: assignment, prioritization, fully configurable ticket statuses, SLA tracking with business-hours and per-location timezone awareness, internal notes, attachments, tags, merging and splitting, bulk actions, drafts with server-side autosave, Gmail-style undo send, custom form fields with a per-type drag-and-drop form builder, and four switchable ticket-list views including a drag-and-drop Kanban board.
+归单服务台是一套自托管的企业 IT 报修和工单系统，覆盖接单、派单、处理时限、知识库和报表。
 
-Beyond core ticketing, OpenHelpDesk includes a three-tier knowledge base with a public help center and version history, fourteen built-in reports plus a custom report builder and scheduled emailed reports, a real-time customizable operations wallboard, CSAT surveys (built-in or via an external provider like HappyOrNot), a rule-based automation and escalation engine with skill-based auto-assignment, recurring/preventive-maintenance ticket schedules, due dates that follow the SLA with owner reminders for overdue or quiet tickets, out-of-office coverage that reads agents' Outlook auto-replies, and full inbound email integration over the Microsoft Graph API (email-to-ticket, reply threading, and hashtag commands). It ships with Microsoft 365 SSO, optional TOTP two-factor auth, granular role-based access control with custom permission levels, an end-user portal written in plain language, status/incident banners, an installable Progressive Web App with an iPad-friendly "floor mode" for roaming staff, Microsoft Teams channel notifications, customizable branding and email templates, one-click backups, and a Bearer-token REST API with an OpenAPI spec. Security is built in throughout — CSRF protection, prepared statements, bcrypt hashing, output sanitization, upload validation, security headers with a locked-down CSP, and per-route permission checks.
+This project is derived from [OpenHelpDesk](https://github.com/chris-jasztrab/openhelpdesk) by Chris Jasztrab at the Waterloo Public Library. The original copyright and license are in [LICENSE](LICENSE).
 
-OpenHelpDesk also has optional AI-assisted triage, powered by your choice of Anthropic Claude or OpenAI (just paste an API key — no extra services to run). On arrival, a large language model reads each new ticket and suggests the agent skills it needs, scores its own confidence, and gauges sentiment; from there it can auto-route the ticket to the best-matching agent, hand an ambiguous "No Wrong Door" request off to the right team, bump priority when a requester sounds angry or urgent, and flag likely duplicate tickets before they're filed. The AI layer is built to fail safe — confidential ticket types are never sent to a provider, every call has a hard timeout with graceful fallback to manual routing, hallucinated skill IDs are stripped, and every verdict is audit-logged with provider, model, latency, and token counts. Released under the MIT License.
+**Guidan Desk** is a self-hosted IT helpdesk and ticketing system built for libraries and small IT teams who want a capable support platform without SaaS fees or vendor lock-in. It runs on a plain LAMP stack — pure PHP 8 with a lightweight custom router, PDO, MySQL, and Bootstrap 5 — so it installs anywhere from XAMPP on Windows to a standard Apache box, via either a six-step web installer or a one-command seed script. Every front-end library ships self-hosted with the app (zero CDN dependencies), and database migrations apply themselves automatically on upgrade. Despite the modest footprint, it covers the full ticket lifecycle: assignment, prioritization, fully configurable ticket statuses, SLA tracking with business-hours and per-location timezone awareness, internal notes, attachments, tags, merging and splitting, bulk actions, drafts with server-side autosave, Gmail-style undo send, custom form fields with a per-type drag-and-drop form builder, and four switchable ticket-list views including a drag-and-drop Kanban board.
+
+Beyond core ticketing, Guidan Desk includes a three-tier knowledge base with a public help center and version history, fourteen built-in reports plus a custom report builder and scheduled emailed reports, a real-time customizable operations wallboard, CSAT surveys (built-in or via an external provider like HappyOrNot), a rule-based automation and escalation engine with skill-based auto-assignment, recurring/preventive-maintenance ticket schedules, due dates that follow the SLA with owner reminders for overdue or quiet tickets, out-of-office coverage that reads agents' Outlook auto-replies, and full inbound email integration over the Microsoft Graph API (email-to-ticket, reply threading, and hashtag commands). It ships with Microsoft 365 SSO, optional TOTP two-factor auth, granular role-based access control with custom permission levels, an end-user portal written in plain language, status/incident banners, an installable Progressive Web App with an iPad-friendly "floor mode" for roaming staff, Microsoft Teams channel notifications, customizable branding and email templates, one-click backups, and a Bearer-token REST API with an OpenAPI spec. Security is built in throughout — CSRF protection, prepared statements, bcrypt hashing, output sanitization, upload validation, security headers with a locked-down CSP, and per-route permission checks.
+
+Guidan Desk also has optional AI-assisted triage, powered by your choice of Anthropic Claude or OpenAI (just paste an API key — no extra services to run). On arrival, a large language model reads each new ticket and suggests the agent skills it needs, scores its own confidence, and gauges sentiment; from there it can auto-route the ticket to the best-matching agent, hand an ambiguous "No Wrong Door" request off to the right team, bump priority when a requester sounds angry or urgent, and flag likely duplicate tickets before they're filed. The AI layer is built to fail safe — confidential ticket types are never sent to a provider, every call has a hard timeout with graceful fallback to manual routing, hallucinated skill IDs are stripped, and every verdict is audit-logged with provider, model, latency, and token counts. Released under the MIT License.
 
 ## Screenshots
 
@@ -273,10 +277,8 @@ Fourteen built-in report pages accessible from the Reports Overview, each with d
 
 ### Option A — Web Installer (recommended)
 
-1. Clone the repository and install dependencies:
+1. From the `guidan-desk` project directory, install dependencies:
    ```bash
-   git clone https://github.com/chris-jasztrab/openhelpdesk localdesk
-   cd localdesk
    composer install
    ```
 2. Point your web server's document root at the `public/` directory.
@@ -292,9 +294,7 @@ Fourteen built-in report pages accessible from the Reports Overview, each with d
 ### Option B — Manual Setup
 
 ```bash
-# 1. Clone and install dependencies
-git clone https://github.com/chris-jasztrab/openhelpdesk localdesk
-cd localdesk
+# 1. Install dependencies from the guidan-desk project directory
 composer install
 
 # 2. Configure environment
@@ -326,20 +326,20 @@ The `DocumentRoot` (or equivalent) must point to the **`public/`** subdirectory,
 
    ```apache
    <VirtualHost *:80>
-       ServerName localdesk.test
-       DocumentRoot "C:/xampp/htdocs/localdesk/public"
+       ServerName guidan-desk.test
+       DocumentRoot "C:/xampp/htdocs/guidan-desk/public"
 
-       <Directory "C:/xampp/htdocs/localdesk/public">
+       <Directory "C:/xampp/htdocs/guidan-desk/public">
            AllowOverride All
            Require all granted
        </Directory>
    </VirtualHost>
    ```
 
-2. Add `127.0.0.1 localdesk.test` to `C:\Windows\System32\drivers\etc\hosts`.
+2. Add `127.0.0.1 guidan-desk.test` to `C:\Windows\System32\drivers\etc\hosts`.
 3. Restart Apache from the XAMPP Control Panel.
 4. Make sure `mod_rewrite` is enabled — in `httpd.conf` the line `LoadModule rewrite_module modules/mod_rewrite.so` must be uncommented.
-5. Set `APP_URL=http://localdesk.test` in your `.env` file.
+5. Set `APP_URL=http://guidan-desk.test` in your `.env` file.
 
 ### LAMP Stack (Ubuntu / Debian)
 
@@ -357,9 +357,9 @@ sudo nano /etc/apache2/sites-available/localdesk.conf
 ```apache
 <VirtualHost *:80>
     ServerName openhelpdesk.example.com
-    DocumentRoot /var/www/localdesk/public
+    DocumentRoot /var/www/guidan-desk/public
 
-    <Directory /var/www/localdesk/public>
+    <Directory /var/www/guidan-desk/public>
         AllowOverride All
         Require all granted
     </Directory>
@@ -386,7 +386,7 @@ Set `APP_URL=http://openhelpdesk.example.com` in your `.env` file.
      <system.webServer>
        <rewrite>
          <rules>
-           <rule name="OpenHelpDesk Front Controller" stopProcessing="true">
+           <rule name="Guidan Desk Front Controller" stopProcessing="true">
              <match url="^(.*)$" />
              <conditions>
                <add input="{REQUEST_FILENAME}" matchType="IsFile" negate="true" />
@@ -417,14 +417,14 @@ Set `APP_URL=http://openhelpdesk.example.com` in your `.env` file.
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `APP_NAME` | Application display name | `OpenHelpDesk` |
+| `APP_NAME` | Application display name | `归单服务台` |
 | `APP_URL` | Base URL for email links | `http://localhost:8000` |
 | `APP_DEBUG` | Show detailed errors (keep `false` in production) | `false` |
 | `APP_TIMEZONE` | PHP timezone | `UTC` |
 | `MAIL_ENABLED` | Master switch for all outbound email — set `false` on dev/test copies of a production database | `true` |
 | `DB_HOST` | MySQL host | `127.0.0.1` |
 | `DB_PORT` | MySQL port | `3306` |
-| `DB_NAME` | Database name | `localdesk` |
+| `DB_NAME` | Database name in `.env.example` | `guidan_desk` |
 | `DB_USER` | Database user | `root` |
 | `DB_PASS` | Database password | *(empty)* |
 | `UPLOAD_MAX_SIZE` | Max attachment size in bytes | `20971520` (20 MB) |

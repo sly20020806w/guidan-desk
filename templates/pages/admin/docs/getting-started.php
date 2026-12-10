@@ -9,7 +9,7 @@ $breadcrumbs  = [['label'=>'Admin','url'=>'/admin'],['label'=>'Docs','url'=>'/ad
 <div class="col-lg-9">
 
 <h2 class="fw-bold mb-1">Getting Started</h2>
-<p class="text-muted mb-4">The order to set up a new OpenHelpDesk install, from first sign-in to opening the portal to requesters.</p>
+<p class="text-muted mb-4">The order to set up a new 归单服务台 install, from first sign-in to opening the portal to requesters.</p>
 
 <div class="card border-0 shadow-sm mb-4">
 <div class="card-body p-4">

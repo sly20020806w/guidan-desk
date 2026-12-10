@@ -232,7 +232,7 @@ function render(string $view, array $data = []): never
 {
     // Defaults
     $layout       = 'base';
-    $pageTitle    = 'OpenHelpDesk';
+    $pageTitle    = '归单服务台';
     $breadcrumbs  = [];
     $sidebarItems = [];
     $error        = '';
@@ -4495,7 +4495,7 @@ function userReplyTemplates(int $userId, array $ticket): array
         '{{ticket_subject}}'      => (string) ($ticket['subject'] ?? ''),
         '{{agent_first_name}}'    => (string) (Auth::user()['first_name'] ?? ''),
         '{{agent_full_name}}'     => Auth::fullName(),
-        '{{org_name}}'            => getSetting('app_name', 'OpenHelpDesk'),
+        '{{org_name}}'            => getSetting('app_name', '归单服务台'),
     ];
 
     $out = [];
@@ -4750,7 +4750,7 @@ function mailQueuePush(string $toEmail, string $toName, string $subject, string 
         ]);
         return (int) $db->lastInsertId();
     } catch (\Throwable $e) {
-        error_log('OpenHelpDesk mail queue insert failed: ' . $e->getMessage());
+        error_log('归单服务台 mail queue insert failed: ' . $e->getMessage());
         return null;
     }
 }
@@ -4927,7 +4927,7 @@ function graphDeliver(string $toEmail, string $toName, string $subject, string $
     require_once ROOT_DIR . '/src/graph.php';
 
     $fromAddr = getSetting('mail_from_address');
-    $fromName = getSetting('mail_from_name', 'OpenHelpDesk');
+    $fromName = getSetting('mail_from_name', '归单服务台');
     if ($fromAddr === '') {
         return ['messageId' => false, 'error' => 'From address not configured'];
     }
@@ -5070,7 +5070,7 @@ function smtpDeliver(string $toEmail, string $toName, string $subject, string $h
     $username   = getSetting('smtp_username');
     $password   = getSetting('smtp_password');
     $fromAddr   = getSetting('mail_from_address');
-    $fromName   = getSetting('mail_from_name', 'OpenHelpDesk');
+    $fromName   = getSetting('mail_from_name', '归单服务台');
 
     if ($fromAddr === '') {
         return ['messageId' => false, 'error' => 'From address not configured'];
@@ -5155,7 +5155,7 @@ function smtpDeliver(string $toEmail, string $toName, string $subject, string $h
     } catch (\PHPMailer\PHPMailer\Exception $e) {
         $err = '[' . date('H:i:s') . '] ERROR ' . $mail->ErrorInfo . "\n";
         file_put_contents($smtpLogFile, $err, FILE_APPEND | LOCK_EX);
-        error_log('OpenHelpDesk mail error: ' . $mail->ErrorInfo);
+        error_log('归单服务台 mail error: ' . $mail->ErrorInfo);
         return ['messageId' => false, 'error' => $mail->ErrorInfo ?: $e->getMessage()];
     }
 }
@@ -5618,7 +5618,7 @@ function getEmailTpl(string $name, array $rawTokens, ?int $groupId = null): arra
     // other template, so passing it through a layout that ignores it is safe.
     $bodyTpl    = ($g ? getSetting("email_body_{$key}{$g}") : null)
                   ?: getSetting("email_body_{$key}")    ?: ($d['body'] ?? '');
-    $footer     = getSetting('email_footer_text')    ?: 'This is an automated message from OpenHelpDesk. Please do not reply directly to this email.';
+    $footer     = getSetting('email_footer_text')    ?: 'This is an automated message from 归单服务台. Please do not reply directly to this email.';
 
     // Add common token aliases so custom templates using alternative names still work
     $aliases = [
@@ -7360,7 +7360,7 @@ function runEscalationRule(\PDO $db, array $rule, array $ticket): void
     $systemUserId = null;
 
     $appUrl     = env('APP_URL', 'http://localhost:8000');
-    $appName    = getSetting('app_name', 'OpenHelpDesk');
+    $appName    = getSetting('app_name', '归单服务台');
     $brandColor = getSetting('branding_primary_color', '#4f46e5');
 
     // Add a parent timeline entry marking the escalation fired
@@ -7654,7 +7654,7 @@ function sendCsatSurvey(\PDO $db, int $ticketId): void
     }
     ['row' => $row, 'surveyUrl' => $surveyUrl, 'reopenUrl' => $reopenUrl, 'showReopen' => $showReopen] = $survey;
     $brandColor = getSetting('branding_primary_color', '#4f46e5');
-    $appName    = getSetting('app_name', 'OpenHelpDesk');
+    $appName    = getSetting('app_name', '归单服务台');
 
     $tpl = getEmailTpl('csat_survey', [
         'ticket_id'  => $ticketId,
@@ -7863,7 +7863,7 @@ function totpVerifyOnce(PDO $db, int $userId, string $secret, string $code, int 
  */
 function totpGetUri(string $secret, string $email): string
 {
-    $appName = rawurlencode(getSetting('branding_app_name', 'OpenHelpDesk'));
+    $appName = rawurlencode(getSetting('branding_app_name', '归单服务台'));
     $email   = rawurlencode($email);
     return "otpauth://totp/{$appName}:{$email}?secret={$secret}&issuer={$appName}&algorithm=SHA1&digits=6&period=30";
 }

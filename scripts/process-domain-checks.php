@@ -1,7 +1,7 @@
 <?php
 
 /**
- * OpenHelpDesk — Domain Checks
+ * 归单服务台 — Domain Checks
  *
  * Re-checks every tracked domain (registrar + expiry, DNS, SPF/DKIM/DMARC,
  * certificates), then emails all administrators ONE digest of the domains and
@@ -78,7 +78,7 @@ if ($admins === []) {
     exit(0);
 }
 
-$appName = getSetting('branding_app_name', 'OpenHelpDesk');
+$appName = getSetting('branding_app_name', '归单服务台');
 $pageUrl = rtrim(getSetting('app_url', ''), '/') . '/admin/settings/domains';
 $expired = count(array_filter($due, static fn ($a) => $a['days_left'] <= 0));
 $subject = "[{$appName}] " . ($expired > 0 ? 'EXPIRED: ' : '') . count($due) . ' domain/certificate expiry alert' . (count($due) === 1 ? '' : 's');

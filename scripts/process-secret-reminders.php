@@ -1,7 +1,7 @@
 <?php
 
 /**
- * OpenHelpDesk — App Secret Expiry Reminder
+ * 归单服务台 — App Secret Expiry Reminder
  *
  * Sends email reminders to all admin users when the Microsoft Graph
  * app secret is approaching its expiry date.
@@ -69,7 +69,7 @@ if (empty($admins)) {
 
 logLine('Admin recipients: ' . implode(', ', array_column($admins, 'email')));
 
-$appName    = getSetting('branding_app_name', 'OpenHelpDesk');
+$appName    = getSetting('branding_app_name', '归单服务台');
 $appUrl     = getSetting('app_url', '');
 $settingsUrl = rtrim($appUrl, '/') . '/admin/settings#graph-secret';
 

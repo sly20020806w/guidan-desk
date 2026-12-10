@@ -9,7 +9,7 @@ $breadcrumbs  = [['label'=>'Admin','url'=>'/admin'],['label'=>'Docs','url'=>'/ad
 <div class="col-lg-9">
 
 <h2 class="fw-bold mb-1">Branding &amp; Labels</h2>
-<p class="text-muted mb-4">Make OpenHelpDesk look like your organisation and use your own words. All three pages live under <strong>Settings → Customization</strong> and need the <strong>Manage general settings</strong> permission. Every save is recorded in the audit log.</p>
+<p class="text-muted mb-4">Make 归单服务台 look like your organisation and use your own words. All three pages live under <strong>Settings → Customization</strong> and need the <strong>Manage general settings</strong> permission. Every save is recorded in the audit log.</p>
 
 <div class="card border-0 shadow-sm mb-4" id="branding">
 <div class="card-body p-4">

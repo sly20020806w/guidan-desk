@@ -133,7 +133,7 @@ $breadcrumbs  = [['label'=>'Admin','url'=>'/admin'],['label'=>'Docs','url'=>'/ad
 <div class="card border-0 shadow-sm mb-4" id="install-app">
 <div class="card-body p-4">
 <h5 class="fw-semibold mb-3"><i class="bi bi-phone text-primary me-2"></i>Install as an App</h5>
-<p class="text-muted mb-2">OpenHelpDesk can be installed to a phone, tablet or desktop home screen. This works for requesters and staff alike, and there's nothing to switch on.</p>
+<p class="text-muted mb-2">归单服务台 can be installed to a phone, tablet or desktop home screen. This works for requesters and staff alike, and there's nothing to switch on.</p>
 <ul class="text-muted mb-0">
     <li>In Chrome, Edge and Android browsers a small banner offers <strong>Install</strong>. On iPhone and iPad it explains Share → <em>Add to Home Screen</em>. Dismissing the banner hides it for 14 days, and it never shows once the app is installed.</li>
     <li>The installed app takes its name, theme colour and icon from <a href="/admin/docs/branding">Branding</a>. The icon is made from your logo, or from the first letter of the app name if there's no logo. Generating icons needs the PHP GD extension on the server.</li>

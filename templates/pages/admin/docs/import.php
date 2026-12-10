@@ -9,7 +9,7 @@ $breadcrumbs  = [['label'=>'Admin','url'=>'/admin'],['label'=>'Docs','url'=>'/ad
 <div class="col-lg-9">
 
 <h2 class="fw-bold mb-1">Importing Data</h2>
-<p class="text-muted mb-4">Bring existing tickets, users and knowledge base articles into OpenHelpDesk from CSV files.</p>
+<p class="text-muted mb-4">Bring existing tickets, users and knowledge base articles into 归单服务台 from CSV files.</p>
 
 <div class="card border-0 shadow-sm mb-4">
 <div class="card-body p-4">
@@ -35,7 +35,7 @@ $breadcrumbs  = [['label'=>'Admin','url'=>'/admin'],['label'=>'Docs','url'=>'/ad
 <h5 class="fw-semibold mb-3"><i class="bi bi-card-checklist text-primary me-2"></i>Import Process</h5>
 <ol class="text-muted mb-0">
     <li class="mb-2"><strong>Upload</strong> &mdash; at <a href="/admin/settings/import"><strong>Settings → Data → Import Tickets</strong></a>, choose your CSV and click <strong>Upload &amp; Preview</strong>. Comma, tab, semicolon and pipe separators are detected automatically. Files up to 64 MB are accepted, subject to the server's PHP upload limit.</li>
-    <li class="mb-2"><strong>Map CSV Columns</strong> &mdash; for each OpenHelpDesk field, pick the CSV column that holds it, with sample values shown alongside. Columns with familiar names (including common helpdesk exports such as <em>Created time</em>, <em>Due by Time</em> or <em>Type of ticket</em>) are pre-selected; leave a field on <em>— Not mapped —</em> to ignore it. Choose the <strong>SLA handling</strong> here too (see below), then click <strong>Apply &amp; Preview</strong>.</li>
+    <li class="mb-2"><strong>Map CSV Columns</strong> &mdash; for each 归单服务台 field, pick the CSV column that holds it, with sample values shown alongside. Columns with familiar names (including common helpdesk exports such as <em>Created time</em>, <em>Due by Time</em> or <em>Type of ticket</em>) are pre-selected; leave a field on <em>— Not mapped —</em> to ignore it. Choose the <strong>SLA handling</strong> here too (see below), then click <strong>Apply &amp; Preview</strong>.</li>
     <li class="mb-2"><strong>Import Preview</strong> &mdash; shows the number of tickets, the first 15 rows as they will be imported, and every location, agent and user that will be created.</li>
     <li><strong>Confirm Import</strong> &mdash; the import runs as one transaction: if anything fails, nothing is imported. The result message reports how many tickets were created, how many rows were skipped, and how SLA was applied.</li>
 </ol>
@@ -52,7 +52,7 @@ $breadcrumbs  = [['label'=>'Admin','url'=>'/admin'],['label'=>'Docs','url'=>'/ad
         <tr><td class="fw-semibold">Subject</td><td><span class="badge bg-danger">Required</span></td><td>The ticket title.</td></tr>
         <tr><td class="fw-semibold">Submitter Email</td><td><span class="badge bg-danger">Required</span></td><td>Matched to an existing user; otherwise a new <strong>User</strong> account is created (see below).</td></tr>
         <tr><td class="fw-semibold">Description</td><td><span class="badge bg-secondary">Optional</span></td><td>The ticket body. Blank becomes "(Imported from legacy system)".</td></tr>
-        <tr><td class="fw-semibold">Ticket ID (Legacy)</td><td><span class="badge bg-secondary">Optional</span></td><td>The ticket's number in the old system, kept as a legacy reference. New tickets still get OpenHelpDesk numbers.</td></tr>
+        <tr><td class="fw-semibold">Ticket ID (Legacy)</td><td><span class="badge bg-secondary">Optional</span></td><td>The ticket's number in the old system, kept as a legacy reference. New tickets still get 归单服务台 numbers.</td></tr>
         <tr><td class="fw-semibold">Submitter Name</td><td><span class="badge bg-secondary">Optional</span></td><td>Used when a new requester account is created.</td></tr>
         <tr><td class="fw-semibold">Status</td><td><span class="badge bg-secondary">Optional</span></td><td>Recognises <code>open</code>/<code>new</code>, <code>in progress</code>, <code>pending</code>, <code>waiting</code>/<code>waiting on customer</code>, <code>waiting on third party</code>, <code>resolved</code> and <code>closed</code> (any case). Anything else imports as Open.</td></tr>
         <tr><td class="fw-semibold">Priority</td><td><span class="badge bg-secondary">Optional</span></td><td>Matched to an existing priority by name. No match means no priority (and so no SLA clock).</td></tr>

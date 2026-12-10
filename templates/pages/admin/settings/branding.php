@@ -379,7 +379,7 @@ $breadcrumbs  = [
     // App name live preview
     var appNameInput = document.getElementById('appName');
     appNameInput.addEventListener('input', function () {
-        document.getElementById('previewAppName').textContent = appNameInput.value || 'OpenHelpDesk';
+        document.getElementById('previewAppName').textContent = appNameInput.value || '归单服务台';
     });
 
     // Navbar icon live preview. Mirrors normalizeBrandIcon() + brandIconClass() in helpers.php.
@@ -502,8 +502,8 @@ $breadcrumbs  = [
             document.getElementById(key).value = defaults[key];
             document.getElementById(key + 'Picker').value = defaults[key];
         }
-        document.getElementById('appName').value = 'OpenHelpDesk';
-        document.getElementById('previewAppName').textContent = 'OpenHelpDesk';
+        document.getElementById('appName').value = '归单服务台';
+        document.getElementById('previewAppName').textContent = '归单服务台';
         updatePreview();
     });
 

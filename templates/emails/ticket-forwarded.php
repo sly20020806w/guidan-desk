@@ -9,7 +9,7 @@
     <!-- Header -->
     <tr>
         <td style="background-color:#1e1b4b; background-image:linear-gradient(135deg,#1e1b4b,#312e81); padding:20px 32px;">
-            <h1 style="margin:0; color:#ffffff; font-size:20px; font-weight:700;">OpenHelpDesk</h1>
+            <h1 style="margin:0; color:#ffffff; font-size:20px; font-weight:700;">归单服务台</h1>
         </td>
     </tr>
 

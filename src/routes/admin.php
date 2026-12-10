@@ -7007,7 +7007,7 @@ $router->post('/admin/kb/import/preview', function () {
 
     $data = json_decode($raw, true);
     if (!is_array($data) || !isset($data['categories']) || !is_array($data['categories'])) {
-        flash('error', 'Invalid format. Please upload a JSON file exported from OpenHelpDesk.');
+        flash('error', 'Invalid format. Please upload a JSON file exported from this helpdesk.');
         redirect('/admin/kb/import');
         return;
     }
@@ -7515,13 +7515,13 @@ $router->post('/admin/settings/test-email', function () {
     }
 
     $user     = Auth::user();
-    $htmlBody = '<h2>It works!</h2><p>This is a test email from <strong>OpenHelpDesk</strong>. Your SMTP configuration is correct.</p>';
+    $htmlBody = '<h2>It works!</h2><p>This is a test email from <strong>归单服务台</strong>. Your SMTP configuration is correct.</p>';
     $result   = sendMail(
         $toEmail,
         $toEmail,
-        'OpenHelpDesk - Test Email',
+        '归单服务台 - Test Email',
         $htmlBody,
-        "It works!\n\nThis is a test email from OpenHelpDesk. Your SMTP configuration is correct."
+        "It works!\n\nThis is a test email from 归单服务台. Your SMTP configuration is correct."
     );
 
     if ($result !== false) {
@@ -9567,7 +9567,7 @@ $router->post('/admin/settings/import-kb/confirm', function () {
 $router->get('/admin/settings/branding', function () {
     Auth::requirePermission('settings.manage');
     render('admin/settings/branding', [
-        'appName'             => getSetting('branding_app_name', 'OpenHelpDesk'),
+        'appName'             => getSetting('branding_app_name', '归单服务台'),
         'primaryColor'        => getSetting('branding_primary_color', '#4f46e5'),
         'primaryHover'        => getSetting('branding_primary_hover', '#4338ca'),
         'navbarStart'         => getSetting('branding_navbar_start', '#1e1b4b'),
@@ -9590,7 +9590,7 @@ $router->post('/admin/settings/branding', function () {
         redirect('/admin/settings/branding');
     }
 
-    $appName              = trim($_POST['app_name'] ?? 'OpenHelpDesk');
+    $appName              = trim($_POST['app_name'] ?? '归单服务台');
     $navbarIcon           = normalizeBrandIcon($_POST['navbar_icon'] ?? '') ?: 'bi-headset';
     $primaryColor         = trim($_POST['primary_color'] ?? '#4f46e5');
     $primaryHover         = trim($_POST['primary_hover'] ?? '#4338ca');
@@ -12754,7 +12754,7 @@ $router->post('/admin/settings/csat/test', function () {
 
     $appUrl     = env('APP_URL', 'http://localhost:8000');
     $brandColor = getSetting('branding_primary_color', '#4f46e5');
-    $appName    = getSetting('app_name', 'OpenHelpDesk');
+    $appName    = getSetting('app_name', '归单服务台');
     $mode       = getSetting('csat_mode', 'internal');
     $showReopen = getSetting('csat_show_reopen', '1') === '1';
 
@@ -14451,7 +14451,7 @@ $router->post('/admin/settings/backup/create', function () {
 
         // --- SQL dump ---
         $tables = $db->query('SHOW TABLES')->fetchAll(PDO::FETCH_COLUMN);
-        $sql  = "-- OpenHelpDesk Database Backup\n";
+        $sql  = "-- 归单服务台 Database Backup\n";
         $sql .= "-- Generated: " . date('Y-m-d H:i:s') . "\n";
         $sql .= "-- Tables: " . count($tables) . "\n";
         $sql .= "-- ------------------------------------------------\n\n";

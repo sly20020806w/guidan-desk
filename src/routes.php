@@ -1604,7 +1604,7 @@ $router->post('/forgot', function () {
             )->execute([(int) $user['id'], $tokenHash, $expires, $ip]);
 
             $resetUrl   = appUrl() . '/reset?token=' . $rawToken;
-            $appName    = getSetting('branding_app_name', 'OpenHelpDesk');
+            $appName    = getSetting('branding_app_name', '归单服务台');
             $brandColor = getSetting('branding_primary_color', '#4f46e5');
             $footerText = getSetting('email_footer_text')
                 ?: 'This is an automated message from ' . $appName . '. If you did not request a password reset you can safely ignore this email.';
@@ -2099,7 +2099,7 @@ $router->post('/setup', function () {
     $email     = trim($_POST['email']      ?? '');
     $password  = $_POST['password']        ?? '';
     $confirm   = $_POST['password_confirm'] ?? '';
-    $appName   = trim($_POST['app_name']   ?? 'OpenHelpDesk');
+    $appName   = trim($_POST['app_name']   ?? '归单服务台');
 
     $errors = [];
     if ($firstName === '') $errors[] = 'First name is required.';
@@ -2108,7 +2108,7 @@ $router->post('/setup', function () {
     elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = 'Please enter a valid email address.';
     if (strlen($password) < 8) $errors[] = 'Password must be at least 8 characters.';
     if ($password !== $confirm) $errors[] = 'Passwords do not match.';
-    if ($appName   === '') $appName = 'OpenHelpDesk';
+    if ($appName   === '') $appName = '归单服务台';
 
     if (!empty($errors)) {
         $_SESSION['setup_errors'] = $errors;
@@ -2666,7 +2666,7 @@ $router->get('/survey/{token}', function (array $p) {
         'survey'      => $survey,
         'preselect'   => $preselect,
         'alreadyDone' => $survey['responded_at'] !== null,
-        'appName'     => getSetting('app_name', 'OpenHelpDesk'),
+        'appName'     => getSetting('app_name', '归单服务台'),
         'brandColor'  => getSetting('branding_primary_color', '#4f46e5'),
         'error'       => $_GET['error'] ?? '',
     ]);
@@ -2721,7 +2721,7 @@ $router->get('/survey/{token}/thanks', function (array $p) {
 
     render('survey/thanks', [
         'survey'     => $survey,
-        'appName'    => getSetting('app_name', 'OpenHelpDesk'),
+        'appName'    => getSetting('app_name', '归单服务台'),
         'brandColor' => getSetting('branding_primary_color', '#4f46e5'),
     ]);
 });
@@ -2757,7 +2757,7 @@ $router->get('/survey/{token}/reopen', function (array $p) {
     if ($survey['reopened_at'] !== null || $survey['responded_at'] !== null) {
         render('survey/reopened', [
             'ticketId' => (int) $survey['ticket_id'],
-            'appName'  => getSetting('app_name', 'OpenHelpDesk'),
+            'appName'  => getSetting('app_name', '归单服务台'),
         ]);
         return;
     }
@@ -2765,7 +2765,7 @@ $router->get('/survey/{token}/reopen', function (array $p) {
     render('survey/reopen-confirm', [
         'token'    => $token,
         'ticketId' => (int) $survey['ticket_id'],
-        'appName'  => getSetting('app_name', 'OpenHelpDesk'),
+        'appName'  => getSetting('app_name', '归单服务台'),
     ]);
 });
 
@@ -2816,7 +2816,7 @@ $router->post('/survey/{token}/reopen', function (array $p) {
 
     render('survey/reopened', [
         'ticketId' => (int) $survey['ticket_id'],
-        'appName'  => getSetting('app_name', 'OpenHelpDesk'),
+        'appName'  => getSetting('app_name', '归单服务台'),
     ]);
 });
 

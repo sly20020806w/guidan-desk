@@ -115,7 +115,7 @@ $_agentTourCanTemplates = Auth::can('ticket_templates.manage') ? 'true' : 'false
     var dashboardSteps = [
         {
             popover: {
-                title:       '👋 Welcome to OpenHelpDesk!',
+                title:       '👋 Welcome to 归单服务台!',
                 description: 'This quick tour shows you the key parts of your agent interface — it takes about 2 minutes.<br><br>' +
                              '<strong>Tip:</strong> You can restart this tour anytime by clicking your name in the top-right corner and choosing <strong>Restart Tour</strong>.'
             }

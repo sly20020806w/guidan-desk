@@ -1,7 +1,7 @@
 <?php
 
 /**
- * OpenHelpDesk — Scheduled Reports Processor
+ * 归单服务台 — Scheduled Reports Processor
  *
  * Checks for due scheduled reports and emails summaries to configured recipients.
  * Designed to run via cron every 30 minutes:
@@ -421,7 +421,7 @@ foreach ($reports as $report) {
     }
 
     // ── Build email ───────────────────────────────────────────────────
-    $appName    = getSetting('app_name', 'OpenHelpDesk');
+    $appName    = getSetting('app_name', '归单服务台');
     $appUrl     = env('APP_URL', 'http://localhost');
     $brandColor = getSetting('branding_primary_color', '#4f46e5');
     $creator    = trim((string) ($report['creator_name'] ?? ''));

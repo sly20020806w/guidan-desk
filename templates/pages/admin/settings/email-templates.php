@@ -211,7 +211,7 @@ $defaults = [
     ],
 ];
 
-$defaultFooter = 'This is an automated message from OpenHelpDesk. Please do not reply directly to this email.';
+$defaultFooter = 'This is an automated message from 归单服务台. Please do not reply directly to this email.';
 
 $tabs = [
     'ticket_created'        => ['label' => 'Ticket Created',      'icon' => 'bi-ticket-perforated'],

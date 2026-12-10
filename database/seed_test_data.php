@@ -140,8 +140,8 @@ $bh = json_encode([
 ]);
 $si = $pdo->prepare('INSERT INTO settings (setting_key,setting_value) VALUES (?,?)');
 foreach ([
-    ['app_name',               'Example Library Help Desk'],
-    ['branding_app_name',      'Example Help Desk'],
+    ['app_name',               '归单服务台'],
+    ['branding_app_name',      '归单服务台'],
     ['branding_primary_color', '#005a9c'],
     ['branding_primary_hover', '#004a7c'],
     ['branding_navbar_start',  '#003d6b'],
